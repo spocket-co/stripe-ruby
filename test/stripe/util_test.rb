@@ -390,6 +390,10 @@ module Stripe
         assert_equal %("abc=\\"123\\""), Util.send(:wrap_logfmt_value, %(abc="123"))
       end
 
+      should "escape backslashes before double quotes" do
+        assert_equal %("abc\\\\\\"123"), Util.send(:wrap_logfmt_value, %(abc\\"123))
+      end
+
       should "remove newlines" do
         assert_equal %("abc"), Util.send(:wrap_logfmt_value, "a\nb\nc")
       end

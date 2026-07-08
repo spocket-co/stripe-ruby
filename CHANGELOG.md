@@ -1,5 +1,8 @@
 # Changelog
 
+## 5.30.1 - 2026-07-08
+* Security: escape backslashes before quotes in `Stripe::Util.wrap_logfmt_value` to fix incomplete logfmt sanitization (CWE-116). Fixes #1.
+
 ## 5.30.0 - 2021-02-22
 * [#965](https://github.com/stripe/stripe-ruby/pull/965) Add support for the Billing Portal Configuration API
 

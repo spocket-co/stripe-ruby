@@ -336,9 +336,11 @@ module Stripe
       val = val.to_s
 
       if %r{[^\w\-/]} =~ val
-        # If the string contains any special characters, escape any double
-        # quotes it has, remove newlines, and wrap the whole thing in quotes.
-        format(%("%<value>s"), value: val.gsub('"', '\"').delete("\n"))
+        # If the string contains any special characters, escape backslashes
+        # first, then double quotes, remove newlines, and wrap in quotes.
+        format(%("%<value>s"), value: val.gsub('\\') { '\\\\' }
+                                     .gsub('"') { '\\"' }
+                                     .delete("\n"))
       else
         # Otherwise use the basic value if it looks like a standard set of
         # characters (and allow a few special characters like hyphens, and
